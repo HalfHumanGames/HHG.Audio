@@ -2,6 +2,9 @@ using HHG.Common.Runtime;
 using System;
 using System.Collections.Generic;
 using System.Linq;
+#if UNITY_EDITOR
+using UnityEditor;
+#endif
 using UnityEngine;
 using UnityEngine.Audio;
 
@@ -223,9 +226,26 @@ namespace HHG.Audio.Runtime
             reverb.Apply(source, UsesReverb);
         }
 
+        #if UNITY_EDITOR
+
         private void OnValidate()
         {
-            if (!Application.isPlaying)
+            if (EditorApplication.isPlayingOrWillChangePlaymode)
+            {
+                return;
+            }
+
+            // Addressables creates its ResourceManager GameObject on first use, which calls
+            // SendMessage internally and isn't allowed during OnValidate. Defer the reload
+            // until after validation finishes (and coalesce repeated validations into one).
+            EditorApplication.delayCall -= ReloadSoundsInEditor;
+            EditorApplication.delayCall += ReloadSoundsInEditor;
+        }
+
+        private void ReloadSoundsInEditor()
+        {
+            // The asset may have been deleted, or play mode entered, before the delayed call ran
+            if (this == null || EditorApplication.isPlayingOrWillChangePlaymode)
             {
                 return;
             }
@@ -238,5 +258,7 @@ namespace HHG.Audio.Runtime
                 }
             }
         }
+
+        #endif
     }
 }
