@@ -1,10 +1,9 @@
 using HHG.Common.Runtime;
-using System;
 using UnityEngine;
 
 namespace HHG.Audio.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class ActionPlaySound : IAction
     {
         [SerializeField, Dropdown] private SoundGroupAsset sound;

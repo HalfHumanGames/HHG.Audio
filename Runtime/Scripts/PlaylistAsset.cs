@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -22,14 +21,14 @@ namespace HHG.Audio.Runtime
         public IReadOnlyList<AudioClip> Tracks => tracks;
         public IReadOnlyList<AssetReferenceT<AudioClip>> TrackReferences => _tracks;
 
-        public event Action<PlaylistAsset> Loaded;
+        public event System.Action<PlaylistAsset> Loaded;
 
         [SerializeField] private bool playAll;
         [SerializeField] private bool shuffle;
         [SerializeField] private bool loop;
         [SerializeField] private PlaylistAsset chain;
         [SerializeField, FormerlySerializedAs("tracks")] private List<AssetReferenceT<AudioClip>> _tracks = new List<AssetReferenceT<AudioClip>>();
-        [SerializeReference, SubclassSelector] private ITracksProvider tracksProvider;
+        [SerializeReference, ReferencePicker] private ITracksProvider tracksProvider;
 
         private List<AudioClip> tracks = new List<AudioClip>();
         private List<AsyncOperationHandle<AudioClip>> handles = new List<AsyncOperationHandle<AudioClip>>();

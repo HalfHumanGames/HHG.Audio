@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
 using UnityEngine.ResourceManagement.AsyncOperations;
@@ -12,7 +11,7 @@ namespace HHG.Audio.Runtime
         - https://www.dtdevtools.com/docs/masteraudio/FilterFX.htm
     */
 
-    [Serializable]
+    [System.Serializable]
     public partial class Sound
     {
         public const float SilentDb = -80f;
@@ -26,7 +25,7 @@ namespace HHG.Audio.Runtime
         public float DelayOffsetSeconds => delayOffsetSeconds.NextRand;
         public int Weight => weight;
 
-        public event Action<Sound> Loaded;
+        public event System.Action<Sound> Loaded;
 
         [SerializeField] private AssetReferenceT<AudioClip> _clip;
         [SerializeField, Row] private MinMaxFloat volumeOffsetDb = 0f;
@@ -37,8 +36,8 @@ namespace HHG.Audio.Runtime
         // Unity caches this across play and edit mode
         // unless we add this NonSerialized attribute
         // Without it, sounds plays stale audio slips
-        [NonSerialized] private AudioClip clip;
-        [NonSerialized] private AsyncOperationHandle<AudioClip> handle;
+        [System.NonSerialized] private AudioClip clip;
+        [System.NonSerialized] private AsyncOperationHandle<AudioClip> handle;
 
         // dB to linear gain (0 dB = 1). SilentDb or lower is treated as silent.
         public static float DecibelsToLinear(float db)

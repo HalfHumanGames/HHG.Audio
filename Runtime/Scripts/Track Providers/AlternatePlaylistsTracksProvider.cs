@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -7,7 +6,7 @@ using UnityEngine.AddressableAssets;
 
 namespace HHG.Audio.Runtime
 {
-    [Serializable]
+    [System.Serializable]
     public class AlternatePlaylistsTracksProvider : ITracksProvider
     {
         [SerializeField] private List<PlaylistAsset> playlists = new List<PlaylistAsset>();

@@ -1,5 +1,4 @@
 using HHG.Common.Runtime;
-using System;
 using System.Collections.Generic;
 using System.Linq;
 #if UNITY_EDITOR
@@ -13,7 +12,7 @@ namespace HHG.Audio.Runtime
     [CreateAssetMenu(fileName = "Sound Group", menuName = "HHG/Audio/Sound Group")]
     public class SoundGroupAsset : StringNameAsset
     {
-        [Flags]
+        [System.Flags]
         public enum FilterFlags
         {
             None = 0,
@@ -48,7 +47,7 @@ namespace HHG.Audio.Runtime
         public bool HasLayers => hasLayers;
         public IReadOnlyList<SoundGroupAsset> LayerGroups => layerGroups;
 
-        public event Action<SoundGroupAsset> Loaded;
+        public event System.Action<SoundGroupAsset> Loaded;
 
         private bool UsesLowPass => (filters & FilterFlags.LowPass) != 0;
         private bool UsesHighPass => (filters & FilterFlags.HighPass) != 0;

@@ -3,8 +3,7 @@
   "version": "1.0.1",
   "displayName": "HHG - Audio",
   "description": "Simple audio library for Unity",
-  "unity": "2020.3",
-  "unityRelease": "6f1",
+  "unity": "6000.0",
   "documentationUrl": "https://github.com/HalfHumanGames/HHG.Audio/blob/main/README.md",
   "changelogUrl": "https://github.com/HalfHumanGames/HHG.Audio/blob/main/CHANGELOG.md",
   "licensesUrl": "https://github.com/HalfHumanGames/HHG.Audio/blob/main/LICENSE",
@@ -21,6 +20,6 @@
   },
   "dependencies": {
     "com.halfhumangames.common": "1.0.1",
-    "com.unity.timeline": "1.8.10"
+    "com.unity.addressables": "1.21.20"
   }
 }
